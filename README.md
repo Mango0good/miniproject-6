@@ -15,12 +15,18 @@
 
 ## 배포 전 체크리스트
 
-- [ ] **SPA fallback**: 새로고침해도 열리도록 모든 경로를 `index.html`로 연결 (Amplify rewrite 또는 CloudFront 오류 응답 설정)
-- [ ] **쿠키/도메인**: 프론트와 백엔드가 같은 도메인으로 요청되게 프록시를 구성하거나, 백엔드 쿠키를 `SameSite=None; Secure`로 변경
-- [ ] **환경변수**: 프론트 `VITE_API_BASE`, 백엔드 `app.cors.allowed-origins` 및 DB 접속 정보 설정
-- [ ] **DB**: 배포 환경에 맞는 DB(RDS 등) 준비
-- [ ] **Dockerfile**: Render 기준 주석과 `PORT`, 메모리 설정을 AWS에 맞게 수정
-- [ ] **자동 배포(CD)**: 프론트는 Amplify 저장소 연결, 백엔드는 GitHub Actions로 ECR 푸시 후 ECS/App Runner 배포
+CI/CD: GitHub → CodePipeline → CodeBuild → S3 → CodeDeploy → EC2 (ALB + Auto Scaling Group)
+
+- [ ] **Nginx 설정**: 정적 파일(React)을 서빙하고, 새로고침해도 열리도록 모든 경로를 `index.html`로 연결(`try_files`), `/backend/*`는 Spring Boot(`:8080`)로 프록시
+- [ ] **쿠키/도메인**: 프론트와 백엔드가 Nginx를 통해 같은 도메인으로 요청되므로 `VITE_API_BASE=/backend`로 빌드
+- [ ] **환경변수**: 백엔드 `FRONTEND_ORIGIN`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, DB 접속 정보 (HTTPS 적용 시 `SESSION_COOKIE_SECURE=true`)
+- [ ] **ALB**: 세션 로그인을 위해 sticky session 설정, 헬스체크 경로 지정
+- [ ] **빌드/배포 스크립트**: `buildspec.yml`(npm 빌드 + gradle 빌드), `appspec.yml`과 배포 스크립트(서비스 중지/시작)
+- [ ] **1단계 (EC2 1대 + H2 파일 DB)**: 파이프라인과 배포가 동작하는지 먼저 확인. ASG 원하는 용량은 1
+- [ ] **2단계 (RDS MySQL + EC2 2대)**: RDS 생성(Private 서브넷 2개) 후 EC2 #2 추가. EC2 2대가 같은 DB를 공유해야 하므로 RDS 전환 후에 늘림
+  - [ ] `build.gradle`에 MySQL 드라이버(`mysql-connector-j`) 추가, `DB_URL`·`DB_USERNAME`·`DB_PASSWORD`를 RDS 기준으로 설정, 운영용 `ddl-auto`와 H2 콘솔 설정 확인
+- [ ] **네트워크**: VPC `/24`를 `/26` 서브넷 4개로 분리 (Public 2개 `.0/26`, `.64/26` / Private 2개 `.128/26`, `.192/26`)
+- [ ] **보안 그룹**: ALB → EC2 80 포트, EC2 → RDS 3306 포트만 허용
 
 <br>
 
