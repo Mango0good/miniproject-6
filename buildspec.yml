@@ -1,0 +1,30 @@
+version: 0.2
+env:
+  variables:
+    VITE_API_BASE: /backend
+phases:
+  install:
+    runtime-versions:
+      java: corretto17
+      nodejs: 22
+  pre_build:
+    commands:
+      - chmod +x backend/gradlew
+  build:
+    commands:
+      - cd backend && ./gradlew build && cd ..
+      - npm ci && npm run lint && npm run build
+  post_build:
+    commands:
+      - mkdir -p deploy
+      - cp backend/build/libs/bookapp-0.0.1-SNAPSHOT.jar deploy/app.jar
+      - cp -r dist deploy/
+reports:
+  backend-tests:
+    files:
+      - 'backend/build/test-results/test/*.xml'
+    file-format: JUNITXML
+artifacts:
+  base-directory: deploy
+  files:
+    - '**/*'
