@@ -22,9 +22,9 @@ phases:
 reports:
   backend-tests:
     files:
-      - 'backend/build/test-results/test/*.xml'
+      - "backend/build/test-results/test/*.xml"
     file-format: JUNITXML
 artifacts:
   base-directory: deploy
   files:
-    - '**/*'
+    - "**/*"
