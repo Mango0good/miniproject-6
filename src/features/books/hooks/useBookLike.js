@@ -11,9 +11,10 @@ export default function useBookLike(book) {
   const [liking, setLiking] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
 
-  const liked = likeState?.bookId === book?.id ? likeState.liked : (book?.liked ?? false);
-
-  const likeCount = likeState?.bookId === book?.id ? likeState.likeCount : (book?.likeCount ?? 0);
+  // likeState가 없거나(처음 · 로딩 중 book=null) 다른 책의 상태면 서버 값을 쓴다
+  const isMine = likeState !== null && likeState.bookId === book?.id;
+  const liked = isMine ? likeState.liked : (book?.liked ?? false);
+  const likeCount = isMine ? likeState.likeCount : (book?.likeCount ?? 0);
 
   const handleLike = async () => {
     if (authLoading || liking || !book) return;
