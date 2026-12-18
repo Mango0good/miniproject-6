@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react';
+import { createContext, use } from "react";
 
 export const AuthContext = createContext(null);
 
@@ -6,7 +6,7 @@ export const AuthContext = createContext(null);
 //   const { user, isLoggedIn, login, logout } = useAuth()
 //   user: { id, name, email } | null
 export function useAuth() {
-  const auth = useContext(AuthContext);
-  if (!auth) throw new Error('useAuth는 AuthProvider 안에서만 사용할 수 있습니다');
+  const auth = use(AuthContext);
+  if (!auth) throw new Error("useAuth는 AuthProvider 안에서만 사용할 수 있습니다");
   return auth;
 }

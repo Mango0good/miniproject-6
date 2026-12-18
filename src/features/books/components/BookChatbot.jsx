@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom';
-import '../styles/BookChatbot.css';
-import useBookChat from '../hooks/useBookChat.js';
+import { Link } from "react-router-dom";
+import "../styles/BookChatbot.css";
+import useBookChat from "../hooks/useBookChat.js";
 
 export default function BookChatbot({ books = [] }) {
   const {
@@ -20,7 +20,7 @@ export default function BookChatbot({ books = [] }) {
   return (
     <div className="book-chatbot">
       <button type="button" className="chatbot-toggle" onClick={toggleChat}>
-        <i className={isOpen ? 'bi-x-lg' : 'bi-robot'} />
+        <i className={isOpen ? "bi-x-lg" : "bi-robot"} />
       </button>
 
       {isOpen && (
@@ -56,11 +56,12 @@ export default function BookChatbot({ books = [] }) {
           </div>
 
           <div className="chatbot-messages">
-            {messages.map((message, index) => (
+            {messages.map((message) => (
               <div
-                key={index}
-                className={`chat-message ${message.role === 'user' ? 'user' : message.role === 'error' ? 'error' : 'bot'
-                  }`}
+                key={message.id}
+                className={`chat-message ${
+                  message.role === "user" ? "user" : message.role === "error" ? "error" : "bot"
+                }`}
               >
                 <p>{message.text}</p>
 
@@ -105,9 +106,7 @@ export default function BookChatbot({ books = [] }) {
               value={input}
               onChange={(event) => setInput(event.target.value)}
               placeholder={
-                isApiKeyEmpty
-                  ? '먼저 API 키를 입력해 주세요.'
-                  : '원하는 책을 이야기해 주세요.'
+                isApiKeyEmpty ? "먼저 API 키를 입력해 주세요." : "원하는 책을 이야기해 주세요."
               }
               disabled={isApiKeyEmpty || loading}
             />

@@ -1,15 +1,15 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
-import { ToastContext } from '../contexts/ToastContext.js';
-import '../styles/Toast.css';
+import { useCallback, useMemo, useRef, useState } from "react";
+import { ToastContext } from "../contexts/ToastContext.js";
+import "../styles/Toast.css";
 
 const DURATION = 3000; // 자동으로 사라지기까지(ms)
-const ICONS = { success: '✓', error: '!', info: 'i' };
+const ICONS = { success: "✓", error: "!", info: "i" };
 
 // 화면 하단에 성공 · 실패 · 안내 알림을 띄우는 Provider
 // 페이지를 이동해도 유지되도록 App 최상단에서 감쌉니다.
 export default function ToastProvider({ children }) {
   const [toasts, setToasts] = useState([]);
-  const nextId = useRef(1);
+  const nextIdRef = useRef(1);
 
   const dismiss = useCallback((id) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -17,24 +17,24 @@ export default function ToastProvider({ children }) {
 
   const show = useCallback(
     (type, message) => {
-      const id = nextId.current++;
+      const id = nextIdRef.current++;
       setToasts((prev) => [...prev, { id, type, message }]);
       setTimeout(() => dismiss(id), DURATION);
     },
-    [dismiss],
+    [dismiss]
   );
 
   const toast = useMemo(
     () => ({
-      success: (message) => show('success', message),
-      error: (message) => show('error', message),
-      info: (message) => show('info', message),
+      success: (message) => show("success", message),
+      error: (message) => show("error", message),
+      info: (message) => show("info", message),
     }),
-    [show],
+    [show]
   );
 
   return (
-    <ToastContext.Provider value={toast}>
+    <ToastContext value={toast}>
       {children}
       <div className="toast-container" role="status" aria-live="polite">
         {toasts.map((t) => (
@@ -54,6 +54,6 @@ export default function ToastProvider({ children }) {
           </div>
         ))}
       </div>
-    </ToastContext.Provider>
+    </ToastContext>
   );
 }
