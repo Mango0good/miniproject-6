@@ -21,3 +21,37 @@
 - [ ] **DB**: 배포 환경에 맞는 DB(RDS 등) 준비
 - [ ] **Dockerfile**: Render 기준 주석과 `PORT`, 메모리 설정을 AWS에 맞게 수정
 - [ ] **자동 배포(CD)**: 프론트는 Amplify 저장소 연결, 백엔드는 GitHub Actions로 ECR 푸시 후 ECS/App Runner 배포
+
+<br>
+
+## 실행 방법
+
+### 프론트엔드 (로컬)
+
+필요: Node.js 22
+
+```bash
+npm install
+npm run dev
+```
+
+- 접속: http://localhost:5173
+- `.env`의 `VITE_API_BASE`가 백엔드 주소(`http://localhost:8080`)와 같아야 합니다.
+- 백엔드가 먼저 실행 중이어야 로그인과 도서 목록이 동작합니다.
+
+### 백엔드 (IntelliJ)
+
+필요: JDK 17
+
+1. IntelliJ에서 `backend` 폴더를 프로젝트로 엽니다. (`build.gradle`을 Gradle 프로젝트로 불러오기)
+2. `File > Project Structure > SDK`와 `Settings > Build Tools > Gradle > Gradle JVM`을 JDK 17로 설정합니다.
+3. `backend/.env.example`을 복사해 `backend/.env`를 만들고, 필요하면 값을 수정합니다.
+   - `ADMIN_EMAIL`, `ADMIN_PASSWORD`: 관리자 계정
+   - `FRONTEND_ORIGIN`: 프론트 주소 (기본 `http://localhost:5173`)
+4. `BookappApplication`을 열어 `main` 옆 ▶ 버튼으로 실행합니다.
+   - 실행 구성의 **Working directory가 `backend` 폴더**여야 `.env`를 읽습니다. (저장소 루트로 열었다면 `Edit Configurations`에서 지정)
+5. 접속 확인
+   - API: http://localhost:8080
+   - H2 콘솔: http://localhost:8080/h2-console (`H2_CONSOLE_ENABLED=true`일 때)
+
+터미널에서는 `cd backend` 후 `./gradlew bootRun`(Windows: `.\gradlew.bat bootRun`)으로도 실행할 수 있습니다.
