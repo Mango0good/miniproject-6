@@ -3,9 +3,12 @@ import globals from "globals";
 import eslintReact from "@eslint-react/eslint-plugin";
 import reactHooks from "eslint-plugin-react-hooks";
 import prettier from "eslint-config-prettier";
-import { defineConfig } from "eslint/config";
+import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig([
+  // 빌드 결과물과 백엔드는 린트 대상에서 제외
+  globalIgnores(["dist", "backend"]),
+
   {
     files: ["**/*.{js,mjs,cjs,jsx}"],
     plugins: { js },
