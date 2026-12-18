@@ -1,7 +1,7 @@
-import { Outlet, useParams } from 'react-router-dom';
-import { useAuth } from '../contexts/AuthContext.js';
-import Forbidden from '../pages/Forbidden.jsx';
-import useBook from '../../features/books/hooks/useBook.js';
+import { Outlet, useParams } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext.js";
+import Forbidden from "../pages/Forbidden.jsx";
+import useBook from "../../features/books/hooks/useBook.js";
 
 // 로그인X 오류
 export default function ProtectedRoute() {

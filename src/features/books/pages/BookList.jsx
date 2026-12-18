@@ -1,10 +1,10 @@
-import { Link } from 'react-router-dom';
-import BookShelf from '../components/BookShelf.jsx';
-import '../styles/BookList.css';
-import useBookOpenEffect from '../hooks/useBookOpenEffect.js';
-import useBooks from '../hooks/useBooks.js';
-import useBookSearch from '../hooks/useBookSearch.js';
-import BookChatbot from '../components/BookChatbot.jsx';
+import { Link } from "react-router-dom";
+import BookShelf from "../components/BookShelf.jsx";
+import "../styles/BookList.css";
+import useBookOpenEffect from "../hooks/useBookOpenEffect.js";
+import useBooks from "../hooks/useBooks.js";
+import useBookSearch from "../hooks/useBookSearch.js";
+import BookChatbot from "../components/BookChatbot.jsx";
 
 export default function BookList() {
   const [effectOn, setEffectOn] = useBookOpenEffect();
@@ -41,7 +41,7 @@ export default function BookList() {
           role="switch"
           aria-checked={effectOn}
           onClick={() => setEffectOn(!effectOn)}
-          title={effectOn ? '책 펼침 효과 끄기' : '책 펼침 효과 켜기'}
+          title={effectOn ? "책 펼침 효과 끄기" : "책 펼침 효과 켜기"}
         >
           <span className="effect-toggle-label">펼침 효과</span>
           <span className="effect-toggle-track" aria-hidden="true">

@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import BookCard from './BookCard.jsx';
-import Pagination from '../../../shared/components/Pagination.jsx';
-import useColumns from '../hooks/useColumns.js';
+import { useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
+import BookCard from "./BookCard.jsx";
+import Pagination from "../../../shared/components/Pagination.jsx";
+import useColumns from "../hooks/useColumns.js";
 
 function chunk(items, size) {
   const result = [];
@@ -14,9 +14,9 @@ function chunk(items, size) {
 
 // 공통 도서 진열대: book 배열을 받아 선반 + 페이지네이션
 // 페이지 번호는 ?page= 쿼리로 관리
-export default function BookShelf({ books, emptyMessage = '표시할 도서가 없어요' }) {
+export default function BookShelf({ books, emptyMessage = "표시할 도서가 없어요" }) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const page = Math.max(1, Number.parseInt(searchParams.get('page'), 10) || 1);
+  const page = Math.max(1, Number.parseInt(searchParams.get("page"), 10) || 1);
 
   const columns = useColumns();
   const pageSize = columns === 4 ? 8 : 6;
@@ -35,7 +35,7 @@ export default function BookShelf({ books, emptyMessage = '표시할 도서가 �
 
   function handlePageChange(next) {
     setSearchParams(next === 1 ? {} : { page: String(next) });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   const shelves = chunk(visibleBooks, columns);
@@ -45,8 +45,8 @@ export default function BookShelf({ books, emptyMessage = '표시할 도서가 �
       <div className="book-grid">
         {(shelves.length > 0 ? shelves : [[]]).map((shelfBooks, shelfIndex) => (
           <div
-            className={`book-shelf${books.length === 0 ? ' book-shelf--empty' : ''}`}
-            key={shelfIndex}
+            className={`book-shelf${books.length === 0 ? " book-shelf--empty" : ""}`}
+            key={shelfBooks[0]?.id ?? "empty-shelf"}
           >
             {shelfBooks.map((book) => (
               <BookCard key={book.id} book={book} />

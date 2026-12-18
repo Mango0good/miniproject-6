@@ -1,20 +1,19 @@
-import { useEffect } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { downloadCover } from '../../cover/api/images.js';
-import useBook from '../hooks/useBook.js';
-import useDeleteBook from '../hooks/useDeleteBook.js';
-import { useToast } from '../../../shared/contexts/ToastContext.js';
-import '../styles/BookDetail.css';
-import NotFound from '../../../shared/pages/NotFound.jsx';
-import LoginModal from '../../auth/components/LoginModal.jsx';
-import useBookLike from '../hooks/useBookLike.js';
+import { Link, useParams } from "react-router-dom";
+import { downloadCover } from "../../cover/api/images.js";
+import useBook from "../hooks/useBook.js";
+import useDeleteBook from "../hooks/useDeleteBook.js";
+import { useToast } from "../../../shared/contexts/ToastContext.js";
+import "../styles/BookDetail.css";
+import NotFound from "../../../shared/pages/NotFound.jsx";
+import LoginModal from "../../auth/components/LoginModal.jsx";
+import useBookLike from "../hooks/useBookLike.js";
 
 // 2026년 11월 23일 형태로 표시
 function formatDate(iso) {
-  return new Date(iso).toLocaleDateString('ko-KR', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
+  return new Date(iso).toLocaleDateString("ko-KR", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
   });
 }
 
@@ -31,11 +30,11 @@ export default function BookDetail() {
   if (loading) return <p>불러오는 중…</p>;
 
   if (!book) {
-    if (loadError === '서버에 연결할 수 없습니다') {
+    if (loadError === "서버에 연결할 수 없습니다") {
       return <NotFound title="서버에 연결할 수 없어요" desc="잠시 후 다시 시도해주세요." />;
     }
 
-    if (loadError && loadError !== '도서를 찾을 수 없습니다') {
+    if (loadError && loadError !== "도서를 찾을 수 없습니다") {
       return <NotFound title="도서를 불러오지 못했어요" desc={loadError} />;
     }
 
@@ -77,7 +76,7 @@ export default function BookDetail() {
                     toast.error(downResult.message);
                   }
                 } catch {
-                  toast.error('커버 다운로드 불가');
+                  toast.error("커버 다운로드 불가");
                 }
               }}
               disabled={!coverImageUrl || deleting}
@@ -93,14 +92,14 @@ export default function BookDetail() {
               <h2 className="detail-title">{book.title}</h2>
               <button
                 type="button"
-                className={`like-btn${liked ? ' liked' : ''}`}
+                className={`like-btn${liked ? " liked" : ""}`}
                 onClick={handleLike}
                 disabled={liking || authLoading}
                 aria-pressed={liked}
-                aria-label={liked ? '좋아요 취소' : '좋아요'}
+                aria-label={liked ? "좋아요 취소" : "좋아요"}
               >
                 <i
-                  className={`${liked ? 'bi-bookmark-heart-fill' : 'bi-bookmark-heart'}`}
+                  className={`${liked ? "bi-bookmark-heart-fill" : "bi-bookmark-heart"}`}
                   aria-hidden="true"
                 />
               </button>
@@ -141,7 +140,7 @@ export default function BookDetail() {
                 onClick={handleDelete}
                 disabled={deleting}
               >
-                {deleting ? '삭제 중…' : '삭제'}
+                {deleting ? "삭제 중…" : "삭제"}
               </button>
             </div>
           )}

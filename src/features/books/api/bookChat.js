@@ -1,5 +1,5 @@
-const OPENAI_URL = 'https://api.openai.com/v1/responses';
-const MODEL = 'gpt-5.4-mini';
+const OPENAI_URL = "https://api.openai.com/v1/responses";
+const MODEL = "gpt-5.4-mini";
 const MAX_BOOKS = 50;
 const MAX_CONTENT_LENGTH = 500;
 const MAX_RECOMMENDATIONS = 3;
@@ -12,7 +12,7 @@ function buildPrompt(bookCatalog, messages) {
 ${JSON.stringify(bookCatalog)}
 
 [대화 내용]
-${messages.map((m) => `${m.role}: ${m.text}`).join('\n')}
+${messages.map((m) => `${m.role}: ${m.text}`).join("\n")}
 
 [규칙]
 1. 등록된 도서만 추천해.
@@ -30,32 +30,32 @@ JSON 형식으로 답변해.
 }
 
 function getErrorMessage(status, data) {
-  if (status === 401) return 'OpenAI API 키가 올바르지 않아요.';
-  if (status === 429) return 'API 사용 한도를 초과했어요. 결제 설정을 확인해 주세요.';
-  return data?.error?.message || 'OpenAI API 요청에 실패했어요.';
+  if (status === 401) return "OpenAI API 키가 올바르지 않아요.";
+  if (status === 429) return "API 사용 한도를 초과했어요. 결제 설정을 확인해 주세요.";
+  return data?.error?.message || "OpenAI API 요청에 실패했어요.";
 }
 
 export async function requestBookChat({ books, apiKey, messages }) {
-  if (!apiKey?.trim()) throw new Error('OpenAI API 키를 입력해 주세요.');
+  if (!apiKey?.trim()) throw new Error("OpenAI API 키를 입력해 주세요.");
 
   const bookCatalog = books.slice(0, MAX_BOOKS).map((book) => ({
     id: String(book.id),
     title: book.title,
     author: book.author,
-    content: String(book.content || '').slice(0, MAX_CONTENT_LENGTH),
+    content: String(book.content || "").slice(0, MAX_CONTENT_LENGTH),
   }));
 
   const response = await fetch(OPENAI_URL, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
       Authorization: `Bearer ${apiKey.trim()}`,
     },
     body: JSON.stringify({
       model: MODEL,
       store: false,
       input: buildPrompt(bookCatalog, messages),
-      text: { format: { type: 'json_object' } },
+      text: { format: { type: "json_object" } },
     }),
   });
 
@@ -64,15 +64,13 @@ export async function requestBookChat({ books, apiKey, messages }) {
   if (!response.ok) throw new Error(getErrorMessage(response.status, data));
 
   const outputText = data?.output
-    ?.filter((item) => item.type === 'message')
+    ?.filter((item) => item.type === "message")
     .flatMap((item) => item.content || [])
-    .find((item) => item.type === 'output_text')?.text;
+    .find((item) => item.type === "output_text")?.text;
 
   if (!outputText) {
     throw new Error(
-      data?.incomplete_details?.reason ||
-        data?.error?.message ||
-        'OpenAI 응답에 텍스트가 없어요.',
+      data?.incomplete_details?.reason || data?.error?.message || "OpenAI 응답에 텍스트가 없어요."
     );
   }
 

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 
 export default function useBookForm(initialForm) {
   const [form, setForm] = useState(initialForm);
@@ -13,7 +13,7 @@ export default function useBookForm(initialForm) {
       content: form.content.trim(),
     };
     if (!next.title || !next.author || !next.content) {
-      setError('제목, 저자, 내용을 모두 입력하세요.');
+      setError("제목, 저자, 내용을 모두 입력하세요.");
       return null;
     }
     return next;

@@ -47,7 +47,7 @@
 .cover-gen .api-key-input {
   -webkit-text-security: disc;
 }
-.cover-gen .cover-gen-field input[aria-invalid='true'] {
+.cover-gen .cover-gen-field input[aria-invalid="true"] {
   border-color: var(--danger);
   box-shadow: 0 0 0 3px rgba(224, 49, 49, 0.12);
 }

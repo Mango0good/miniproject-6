@@ -11,7 +11,7 @@ export const HTTP_STATUS = Object.freeze({
 export class ApiError extends Error {
   constructor(message, status = null) {
     super(message);
-    this.name = 'ApiError';
+    this.name = "ApiError";
     this.status = status;
   }
 

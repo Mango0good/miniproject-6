@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AuthContext } from '../contexts/AuthContext.js';
-import { getUser, logout } from '../../features/mypage/api/mypage.js';
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { AuthContext } from "../contexts/AuthContext.js";
+import { getUser, logout } from "../../features/mypage/api/mypage.js";
 
 export default function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -20,8 +20,32 @@ export default function AuthProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    fetchUser();
-  }, [fetchUser]);
+    let isMounted = true;
+
+    const initializeUser = async () => {
+      try {
+        const data = await getUser();
+
+        if (isMounted) {
+          setUser(data);
+        }
+      } catch {
+        if (isMounted) {
+          setUser(null);
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    initializeUser();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const loginState = useCallback(async () => {
     return await fetchUser();
@@ -42,8 +66,8 @@ export default function AuthProvider({ children }) {
       logoutState,
       fetchUser,
     }),
-    [user, loading, loginState, logoutState, fetchUser],
+    [user, loading, loginState, logoutState, fetchUser]
   );
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return <AuthContext value={value}>{children}</AuthContext>;
 }

@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import { signup } from '../../api/authApi';
+import { useState } from "react";
+import { signup } from "../../api/authApi";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function useSignup() {
   const [form, setForm] = useState({
-    name: '',
-    email: '',
-    password: '',
-    passwordConfirm: '',
+    name: "",
+    email: "",
+    password: "",
+    passwordConfirm: "",
   });
 
   const [error, setError] = useState(null);
@@ -27,19 +27,19 @@ export default function useSignup() {
 
   function validate() {
     if (!name.trim() || !email.trim() || !password || !passwordConfirm) {
-      return '모든 항목을 입력하세요.';
+      return "모든 항목을 입력하세요.";
     }
 
     if (!EMAIL_PATTERN.test(email.trim())) {
-      return '올바른 이메일 형식이 아니에요.';
+      return "올바른 이메일 형식이 아니에요.";
     }
 
     if (password.length < 8) {
-      return '비밀번호는 8자 이상이어야 해요.';
+      return "비밀번호는 8자 이상이어야 해요.";
     }
 
     if (password !== passwordConfirm) {
-      return '비밀번호가 일치하지 않아요.';
+      return "비밀번호가 일치하지 않아요.";
     }
 
     return null;

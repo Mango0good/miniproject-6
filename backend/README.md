@@ -32,11 +32,11 @@ com.aivle.bookapp
 
 ## 환경변수 (`.env`)
 
-| 변수 | 기본값 | 설명 |
-|---|---|---|
-| `DB_URL` | `jdbc:h2:file:./data/bookdb` | H2 파일 DB 위치 (`backend/data/`) |
-| `DB_USERNAME` · `DB_PASSWORD` | `.env.example` 참고 | H2 계정. DB 파일을 처음 만들 때 계정으로 고정되므로, 바꾸면 `data/`를 지우고 다시 실행 |
-| `FRONTEND_ORIGIN` | `http://localhost:5173` | CORS 허용 주소, 쉼표로 여러 개 |
+| 변수                          | 기본값                       | 설명                                                                                   |
+| ----------------------------- | ---------------------------- | -------------------------------------------------------------------------------------- |
+| `DB_URL`                      | `jdbc:h2:file:./data/bookdb` | H2 파일 DB 위치 (`backend/data/`)                                                      |
+| `DB_USERNAME` · `DB_PASSWORD` | `.env.example` 참고          | H2 계정. DB 파일을 처음 만들 때 계정으로 고정되므로, 바꾸면 `data/`를 지우고 다시 실행 |
+| `FRONTEND_ORIGIN`             | `http://localhost:5173`      | CORS 허용 주소, 쉼표로 여러 개                                                         |
 
 - `.env`는 커밋하지 않습니다. 새 변수를 추가하면 `.env.example`도 같이 고칩니다.
 - `.env`에 `KEY=`처럼 값을 비워 두면 기본값 대신 빈 값이 들어갑니다. 안 쓰는 변수는 줄을 지우세요.
