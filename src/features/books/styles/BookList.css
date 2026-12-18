@@ -1,0 +1,334 @@
+.book-list-section {
+  padding-top: 20px;
+}
+
+.page-title {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.page-title-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.page-title-eyebrow {
+  color: var(--text-label);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.page-title-count {
+  color: var(--text-subtle);
+  font-size: 14px;
+}
+
+/* ───── 서점 진열대 (벽면) ───── */
+.book-grid {
+  width: 100%;
+  margin: 24px auto 0;
+  padding: 40px 48px 36px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  container-type: inline-size;
+
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 244, 222, 0.9) 0%, transparent 60%),
+    linear-gradient(180deg, #f2e9da 0%, #e9dcc7 100%);
+  border: 1px solid var(--border-warm);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 0 0 6px #f7f0e4,
+    inset 0 12px 30px rgba(120, 90, 50, 0.08);
+}
+
+/* 선반 한 칸 */
+.book-shelf {
+  --cols: 4;
+  --shelf-pad: 24px;
+  --shelf-gap: 40px;
+  --ledge-h: 22px;
+  --cover-w: min(
+    171px,
+    calc((100cqw - var(--shelf-pad) * 2 - var(--shelf-gap) * (var(--cols) - 1)) / var(--cols))
+  );
+  --cover-h: calc(var(--cover-w) * 1.526);
+
+  position: relative;
+  padding: 0 var(--shelf-pad) calc(var(--ledge-h) - 2px);
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--shelf-gap);
+}
+
+/* 표지 아래에 걸친 나무 선반 */
+.book-shelf::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--ledge-h);
+  z-index: 0;
+
+  background: linear-gradient(
+    180deg,
+    #e3c9a1 0,
+    #e3c9a1 4px,
+    #c39a68 5px,
+    #a77d4b 65%,
+    #8c6539 100%
+  );
+  border-radius: 3px;
+  box-shadow:
+    0 12px 16px -8px rgba(60, 38, 15, 0.45),
+    0 2px 0 rgba(255, 255, 255, 0.35) inset;
+
+  pointer-events: none;
+}
+
+.book-shelf > .book-card {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+}
+
+.book-list-section .page-title .btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.book-list-section .page-title .btn::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  z-index: 1;
+
+  background: linear-gradient(315deg, var(--bg) 43%, #b8b8b3 49%, #ededeb 55%, #fff 78%);
+  box-shadow: -1px -1px 2px rgba(0, 0, 0, 0.12);
+
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    width 240ms ease,
+    height 240ms ease,
+    opacity 160ms ease;
+}
+
+.book-list-section .page-title .btn:hover::after,
+.book-list-section .page-title .btn:focus-visible::after {
+  width: 12px;
+  height: 12px;
+  opacity: 1;
+}
+
+/* 태블릿 - 3권 */
+@media (max-width: 1023px) {
+  .book-list-section {
+    padding-top: 0px;
+  }
+
+  .book-grid {
+    padding: 32px 28px 28px;
+    gap: 40px;
+  }
+
+  .book-shelf {
+    --cols: 3;
+    --shelf-pad: 16px;
+    --shelf-gap: 28px;
+  }
+}
+
+/* 모바일 - 2권 */
+@media (max-width: 599px) {
+  main.container:has(.book-list-section) {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .page-title-text h2 {
+    font-size: 20px;
+  }
+
+  .book-grid {
+    padding: 24px 12px 20px;
+    gap: 28px;
+    box-shadow:
+      inset 0 0 0 4px #f7f0e4,
+      inset 0 12px 30px rgba(120, 90, 50, 0.08);
+  }
+
+  .book-shelf {
+    --cols: 2;
+    --shelf-pad: 12px;
+    --shelf-gap: 12px;
+    --ledge-h: 14px;
+    --cover-w: min(140px, calc((100cqw - var(--shelf-pad) * 2 - var(--shelf-gap)) / 2));
+  }
+
+  .page-title {
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+}
+
+.book-list-filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.book-list-search,
+.book-list-sort-filter,
+.book-list-cover-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text-label);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.book-list-search {
+  flex: 1;
+  min-width: 0;
+}
+
+.book-list-sort-filter,
+.book-list-cover-filter {
+  width: 160px;
+}
+
+.book-list-filters input,
+.book-list-filters select {
+  height: 42px;
+  padding: 0 12px;
+  border-color: var(--border-warm);
+  font-weight: 400;
+}
+
+.book-list-filters select {
+  cursor: pointer;
+}
+
+.book-list-filters input:hover,
+.book-list-filters select:hover {
+  border-color: var(--accent-hover);
+}
+
+.book-list-search-button {
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.book-list-search-button.btn-primary {
+  background: var(--text-label);
+  border-color: var(--text-subtitle);
+  color: #fff;
+}
+
+.book-list-search-button.btn-primary:hover:not(:disabled) {
+  background: var(--text-warm);
+  border-color: var(--text-subtitle);
+}
+
+.book-shelf--empty {
+  min-height: calc(var(--cover-h) + var(--ledge-h) + 24px);
+  align-items: center;
+}
+
+.book-list-empty-result {
+  position: relative;
+  z-index: 2;
+  padding: 16px 24px;
+  border-radius: var(--radius-md);
+  background: var(--surface-warm);
+}
+
+@media (max-width: 599px) {
+  .book-list-filters {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .book-list-sort-filter,
+  .book-list-cover-filter {
+    width: 100%;
+  }
+}
+
+/* 책 펼침 효과 켜기/끄기 스위치 */
+.nav {
+  align-items: center;
+}
+
+.effect-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.effect-toggle-track {
+  position: relative;
+  width: 30px;
+  height: 17px;
+  border-radius: 999px;
+  background: #d9d2c7;
+  transition: background 160ms ease;
+}
+
+.effect-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: transform 160ms ease;
+}
+
+.effect-toggle[aria-checked='true'] .effect-toggle-track {
+  background: var(--text-label);
+}
+
+.effect-toggle[aria-checked='true'] .effect-toggle-thumb {
+  transform: translateX(13px);
+}
+
+.effect-toggle:focus-visible {
+  outline: 2px solid var(--text-subtle);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@media (max-width: 599px) {
+  .effect-toggle-label {
+    display: none;
+    /* 좁은 화면에서는 스위치만 */
+  }
+}
