@@ -42,7 +42,7 @@ npm run dev
 ```
 
 - 접속: http://localhost:5173
-- `.env.example`을 복사해 `.env`를 만드세요. 기본값 `VITE_API_BASE=/backend`는 Vite 개발 서버가 백엔드(`http://localhost:8080`)로 전달합니다.
+- `.env`는 **선택 사항**입니다. 없어도 기본값 `VITE_API_BASE=/backend`로 동작하며, Vite 개발 서버가 백엔드(`http://localhost:8080`)로 전달합니다. 값을 바꿀 때만 `.env.example`을 복사해 `.env`를 만드세요.
 - 백엔드가 먼저 실행 중이어야 로그인과 도서 목록이 동작합니다.
 
 ### 백엔드 (IntelliJ)
@@ -51,8 +51,8 @@ npm run dev
 
 1. IntelliJ에서 `backend` 폴더를 프로젝트로 엽니다. (`build.gradle`을 Gradle 프로젝트로 불러오기)
 2. `File > Project Structure > SDK`와 `Settings > Build Tools > Gradle > Gradle JVM`을 JDK 17로 설정합니다.
-3. `backend/.env.example`을 복사해 `backend/.env`를 만들고, 필요하면 값을 수정합니다.
-   - `ADMIN_EMAIL`, `ADMIN_PASSWORD`: 관리자 계정
+3. (선택) `backend/.env.example`을 복사해 `backend/.env`를 만들고, 필요하면 값을 수정합니다. `.env`가 없어도 기본값(H2 파일 DB, CORS `http://localhost:5173`)으로 실행됩니다.
+   - `ADMIN_EMAIL`, `ADMIN_PASSWORD`: 관리자 계정 (**없으면 관리자 계정이 생성되지 않아** 도서 수정 기능을 쓸 수 없습니다)
    - `FRONTEND_ORIGIN`: 프론트 주소 (기본 `http://localhost:5173`)
 4. `BookappApplication`을 열어 `main` 옆 ▶ 버튼으로 실행합니다.
    - 실행 구성의 **Working directory가 `backend` 폴더**여야 `.env`를 읽습니다. (저장소 루트로 열었다면 `Edit Configurations`에서 지정)
