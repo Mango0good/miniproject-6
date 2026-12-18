@@ -1,24 +1,22 @@
-import { useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
-import { useToast } from '../../../shared/contexts/ToastContext.js';
-import MyBookList from '../components/MyBookList.jsx';
-import LikedBookList from '../components/LikedBookList.jsx';
-import '../../books/styles/BookList.css';
-import '../styles/Mypage.css';
-import { useAuth } from '../../../shared/contexts/AuthContext.js';
+import { useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { useToast } from "../../../shared/contexts/ToastContext.js";
+import { useAuth } from "../../../shared/contexts/AuthContext.js";
+import MyBookList from "../components/MyBookList.jsx";
+import LikedBookList from "../components/LikedBookList.jsx";
+import "../../books/styles/BookList.css";
+import "../styles/Mypage.css";
 
 const TABS = [
   {
-    key: 'books',
-    icon: 'bi-bookmark-star-fill',
-    label: '내 서재',
-    Panel: MyBookList,
+    key: "books",
+    icon: "bi-bookmark-star-fill",
+    label: "내 서재",
   },
   {
-    key: 'likes',
-    icon: 'bi-bookmark-heart-fill',
-    label: '좋아요 목록',
-    Panel: LikedBookList,
+    key: "likes",
+    icon: "bi-bookmark-heart-fill",
+    label: "좋아요 목록",
   },
 ];
 
@@ -33,8 +31,8 @@ export default function Mypage() {
   async function handleLogout() {
     try {
       await logoutState();
-      toast.success('로그아웃 되었어요');
-      navigate('/');
+      toast.success("로그아웃 되었어요");
+      navigate("/");
     } catch (error) {
       toast.error(error.message);
     }
@@ -45,8 +43,6 @@ export default function Mypage() {
     setSearchParams({});
   }
 
-  const { Panel } = TABS.find((tab) => tab.key === activeKey);
-
   if (loading) {
     return <section className="mypage">사용자 정보를 불러오는 중...</section>;
   }
@@ -56,8 +52,8 @@ export default function Mypage() {
       <div className="mypage-profile">
         <i className="bi-person-circle" />
         <div className="mypage-info">
-          <h2 className="mypage-name">{user?.name || '이름'}</h2>
-          <p className="mypage-email">{user?.email || '이메일'}</p>
+          <h2 className="mypage-name">{user?.name || "이름"}</h2>
+          <p className="mypage-email">{user?.email || "이메일"}</p>
         </div>
         <button type="button" className="mypage-logout" onClick={handleLogout}>
           로그아웃
@@ -71,17 +67,18 @@ export default function Mypage() {
             type="button"
             role="tab"
             aria-selected={tab.key === activeKey}
-            className={`mypage-tab${tab.key === activeKey ? ' is-active' : ''}`}
+            className={`mypage-tab${tab.key === activeKey ? " is-active" : ""}`}
             onClick={() => handleTabChange(tab.key)}
           >
-            <i className={`${tab.icon} tab-icon ${tab.key === activeKey ? ' is-active' : ''}`} />
+            <i className={`${tab.icon} tab-icon ${tab.key === activeKey ? " is-active" : ""}`} />
             {tab.label}
           </button>
         ))}
       </div>
 
       <div className="mypage-panel" role="tabpanel">
-        <Panel key={activeKey} />
+        {activeKey === "books" && <MyBookList />}
+        {activeKey === "likes" && <LikedBookList />}
       </div>
     </section>
   );
