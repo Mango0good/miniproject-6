@@ -42,7 +42,7 @@ npm run dev
 ```
 
 - 접속: http://localhost:5173
-- `.env`의 `VITE_API_BASE`가 백엔드 주소(`http://localhost:8080`)와 같아야 합니다.
+- `.env.example`을 복사해 `.env`를 만드세요. 기본값 `VITE_API_BASE=/backend`는 Vite 개발 서버가 백엔드(`http://localhost:8080`)로 전달합니다.
 - 백엔드가 먼저 실행 중이어야 로그인과 도서 목록이 동작합니다.
 
 ### 백엔드 (IntelliJ)
