@@ -21,6 +21,6 @@ closes #
 
 - [ ] 브랜치(`feat/...`)와 커밋 메시지(`feat:` / `fix:` / `refactor:` / `style:` / `docs:` / `chore:`)가 컨벤션에 맞나요?
 - [ ] 불필요한 코드(주석, `console.log`)를 제거했나요?
-- [ ] 브라우저에서 동작을 확인했나요? (`npm run dev` + json-server)
+- [ ] 브라우저에서 동작을 확인했나요? (백엔드 실행 후 `npm run dev`)
 - [ ] `npm run build`가 정상 동작하나요?
 - [ ] API Key가 코드에 포함되지 않았나요?
