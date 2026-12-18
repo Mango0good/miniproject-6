@@ -1,0 +1,17 @@
+# systemd 서비스: Spring Boot jar를 백그라운드로 실행하고, 죽으면 다시 살림
+[Unit]
+Description=Book App (Spring Boot)
+After=network.target
+
+[Service]
+User=bookapp
+WorkingDirectory=/var/lib/bookapp
+ReadWritePaths=/var/lib/bookapp
+EnvironmentFile=/etc/bookapp/bookapp.env
+ExecStart=/usr/bin/java -XX:MaxRAMPercentage=60 -jar /opt/bookapp/backend/app.jar
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

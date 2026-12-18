@@ -19,6 +19,11 @@ phases:
       - mkdir -p deploy
       - cp backend/build/libs/bookapp-0.0.1-SNAPSHOT.jar deploy/app.jar
       - cp -r dist deploy/
+      # ▼ 추가: CodeDeploy가 읽을 appspec.yml + 배포 스크립트/설정을 묶음에 포함
+      - cp appspec.yml deploy/
+      - cp -r codedeploy/scripts codedeploy/config deploy/
+      # Windows에서 올린 스크립트 대비: 줄바꿈(CRLF) 제거 + 실행 권한
+      - sed -i 's/\r$//' deploy/scripts/*.sh && chmod +x deploy/scripts/*.sh
 reports:
   backend-tests:
     files:
