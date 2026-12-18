@@ -71,7 +71,7 @@
 
 /* 표지 아래에 걸친 나무 선반 */
 .book-shelf::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: 0;
   left: 0;
@@ -107,7 +107,7 @@
 }
 
 .book-list-section .page-title .btn::after {
-  content: '';
+  content: "";
   position: absolute;
   right: 0;
   bottom: 0;
@@ -312,11 +312,11 @@
   transition: transform 160ms ease;
 }
 
-.effect-toggle[aria-checked='true'] .effect-toggle-track {
+.effect-toggle[aria-checked="true"] .effect-toggle-track {
   background: var(--text-label);
 }
 
-.effect-toggle[aria-checked='true'] .effect-toggle-thumb {
+.effect-toggle[aria-checked="true"] .effect-toggle-thumb {
   transform: translateX(13px);
 }
 

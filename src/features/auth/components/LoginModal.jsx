@@ -1,8 +1,8 @@
-import { useToast } from '../../../shared/contexts/ToastContext.js';
-import useModalBehavior from '../../../shared/hooks/useModalBehavior.js';
-import { useAuth } from '../../../shared/contexts/AuthContext.js';
-import useLogin from '../hooks/useLogin.js';
-import '../styles/LoginModal.css';
+import { useToast } from "../../../shared/contexts/ToastContext.js";
+import useModalBehavior from "../../../shared/hooks/useModalBehavior.js";
+import { useAuth } from "../../../shared/contexts/AuthContext.js";
+import useLogin from "../hooks/useLogin.js";
+import "../styles/LoginModal.css";
 
 export default function LoginModal({ onClose, onLoginSuccess }) {
   const toast = useToast();
@@ -20,7 +20,7 @@ export default function LoginModal({ onClose, onLoginSuccess }) {
 
     await loginState();
 
-    toast.success('로그인되었어요');
+    toast.success("로그인되었어요");
     onLoginSuccess?.(result);
     onClose();
   }
@@ -70,7 +70,7 @@ export default function LoginModal({ onClose, onLoginSuccess }) {
               취소
             </button>
             <button className="btn btn-primary" type="submit" disabled={submitting}>
-              {submitting ? '로그인 중…' : '로그인'}
+              {submitting ? "로그인 중…" : "로그인"}
             </button>
           </div>
         </form>

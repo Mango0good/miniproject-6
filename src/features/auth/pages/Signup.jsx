@@ -1,7 +1,7 @@
-import { Link, useNavigate } from 'react-router-dom';
-import { useToast } from '../../../shared/contexts/ToastContext.js';
-import '../styles/Signup.css';
-import useSignup from '../hooks/useSignup.js';
+import { Link, useNavigate } from "react-router-dom";
+import { useToast } from "../../../shared/contexts/ToastContext.js";
+import "../styles/Signup.css";
+import useSignup from "../hooks/useSignup.js";
 
 const MAX_LENGTH = {
   name: 20,
@@ -23,7 +23,7 @@ export default function Signup() {
     if (!result) return;
 
     toast.success(`${name.trim()}님, 가입을 환영해요`);
-    navigate('/');
+    navigate("/");
   }
 
   return (
@@ -83,11 +83,11 @@ export default function Signup() {
           />
           {passwordConfirm && (
             <span
-              className={`signup-hint ${password === passwordConfirm ? 'signup-hint-ok' : 'signup-hint-error'}`}
+              className={`signup-hint ${password === passwordConfirm ? "signup-hint-ok" : "signup-hint-error"}`}
             >
               {password === passwordConfirm
-                ? '비밀번호가 일치해요.'
-                : '비밀번호가 일치하지 않아요.'}
+                ? "비밀번호가 일치해요."
+                : "비밀번호가 일치하지 않아요."}
             </span>
           )}
         </label>
@@ -99,7 +99,7 @@ export default function Signup() {
             취소
           </Link>
           <button className="btn btn-primary" type="submit" disabled={submitting}>
-            {submitting ? '가입 중…' : '가입하기'}
+            {submitting ? "가입 중…" : "가입하기"}
           </button>
         </div>
       </form>

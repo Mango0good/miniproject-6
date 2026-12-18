@@ -37,16 +37,18 @@
 
 /* 책등 쪽 접힘선과 표지 광택 */
 .book-card-front::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(90deg,
+    linear-gradient(
+      90deg,
       rgba(0, 0, 0, 0.28) 0,
       rgba(255, 255, 255, 0.22) 3px,
       rgba(0, 0, 0, 0.08) 7px,
-      transparent 14px),
+      transparent 14px
+    ),
     linear-gradient(120deg, rgba(255, 255, 255, 0.16) 0%, transparent 35%);
 }
 
@@ -88,7 +90,7 @@
 }
 
 .book-card-placeholder::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 12px 12px 12px 18px;
   border: 1px solid rgba(244, 234, 216, 0.45);
@@ -200,12 +202,14 @@
 
   /* 오른쪽 가장자리에 종이가 겹친 줄무늬 */
   background:
-    repeating-linear-gradient(90deg,
+    repeating-linear-gradient(
+      90deg,
       transparent 0 calc(100% - 6px),
       #e6dccb calc(100% - 6px) calc(100% - 5px),
       transparent calc(100% - 5px) calc(100% - 3px),
       #e6dccb calc(100% - 3px) calc(100% - 2px),
-      transparent calc(100% - 2px)),
+      transparent calc(100% - 2px)
+    ),
     #fbf6ec;
   color: var(--text-warm);
 }

@@ -1,4 +1,4 @@
-import '../styles/Pagination.css';
+import "../styles/Pagination.css";
 
 const WINDOW = 5; // 한 번에 보여줄 페이지 번호 개수
 
@@ -28,9 +28,9 @@ export default function Pagination({ page, totalPages, onChange }) {
         <button
           key={p}
           type="button"
-          className={`page-btn${p === page ? ' is-active' : ''}`}
+          className={`page-btn${p === page ? " is-active" : ""}`}
           onClick={() => onChange(p)}
-          aria-current={p === page ? 'page' : undefined}
+          aria-current={p === page ? "page" : undefined}
         >
           {p}
         </button>

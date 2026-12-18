@@ -1,9 +1,9 @@
-import { useCallback, useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { useToast } from '../contexts/ToastContext.js';
-import { useAuth } from '../contexts/AuthContext.js';
-import LoginModal from '../../features/auth/components/LoginModal.jsx';
-import './styles/Header.css';
+import { useCallback, useState } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { useToast } from "../contexts/ToastContext.js";
+import { useAuth } from "../contexts/AuthContext.js";
+import LoginModal from "../../features/auth/components/LoginModal.jsx";
+import "./styles/Header.css";
 
 export default function Header() {
   const [loginOpen, setLoginOpen] = useState(false);
@@ -17,15 +17,15 @@ export default function Header() {
   const location = useLocation();
 
   function handleLoginSuccess() {
-    if (location.pathname === '/signup') navigate('/');
+    if (location.pathname === "/signup") navigate("/");
   }
 
   async function handleLogout() {
     closeMenu();
     try {
       await logoutState();
-      toast.success('로그아웃 되었어요');
-      navigate('/');
+      toast.success("로그아웃 되었어요");
+      navigate("/");
     } catch (error) {
       toast.error(error.message);
     }
@@ -45,9 +45,9 @@ export default function Header() {
 
         <button
           type="button"
-          className={`hamburger ${menuOpen ? 'active' : ''}`}
+          className={`hamburger ${menuOpen ? "active" : ""}`}
           onClick={() => setMenuOpen((prev) => !prev)}
-          aria-label={menuOpen ? '메뉴 닫기' : '메뉴 열기'}
+          aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"}
           aria-expanded={menuOpen}
           aria-controls="header-nav"
         >
@@ -56,7 +56,7 @@ export default function Header() {
           <span></span>
         </button>
 
-        <nav id="header-nav" className={`nav ${menuOpen ? 'open' : ''}`}>
+        <nav id="header-nav" className={`nav ${menuOpen ? "open" : ""}`}>
           <NavLink to="/" end onClick={closeMenu}>
             도서 목록
           </NavLink>

@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import CoverGenerator from '../../cover/components/CoverGenerator.jsx';
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import CoverGenerator from "../../cover/components/CoverGenerator.jsx";
 
 // 입력 최대 글자 수 (유효성 검사: 길이 제한)
 const MAX_LENGTH = {
@@ -38,7 +38,7 @@ export default function BookForm({
   }
 
   function handleCancel(event) {
-    if (unsavedCover && !window.confirm('저장하지 않은 표지는 사라져요. 나갈까요?')) {
+    if (unsavedCover && !window.confirm("저장하지 않은 표지는 사라져요. 나갈까요?")) {
       event.preventDefault();
     }
   }
@@ -57,7 +57,7 @@ export default function BookForm({
                 <button
                   type="button"
                   className="book-form-img-remove"
-                  onClick={() => setCoverImageUrl('')}
+                  onClick={() => setCoverImageUrl("")}
                   disabled={isGenerating || submitting}
                   title="표지 삭제"
                 >
@@ -99,7 +99,7 @@ export default function BookForm({
               maxLength={MAX_LENGTH.title}
             />
             <span
-              className={`char-count ${title.length >= MAX_LENGTH.title ? 'char-count-max' : ''}`}
+              className={`char-count ${title.length >= MAX_LENGTH.title ? "char-count-max" : ""}`}
             >
               {title.length} / {MAX_LENGTH.title}
             </span>
@@ -115,7 +115,7 @@ export default function BookForm({
               maxLength={MAX_LENGTH.author}
             />
             <span
-              className={`char-count ${author.length >= MAX_LENGTH.author ? 'char-count-max' : ''}`}
+              className={`char-count ${author.length >= MAX_LENGTH.author ? "char-count-max" : ""}`}
             >
               {author.length} / {MAX_LENGTH.author}
             </span>
@@ -131,7 +131,7 @@ export default function BookForm({
               maxLength={MAX_LENGTH.content}
             />
             <span
-              className={`char-count ${content.length >= MAX_LENGTH.content ? 'char-count-max' : ''}`}
+              className={`char-count ${content.length >= MAX_LENGTH.content ? "char-count-max" : ""}`}
             >
               {content.length} / {MAX_LENGTH.content}
             </span>
@@ -147,9 +147,9 @@ export default function BookForm({
               className="btn btn-primary"
               type="submit"
               disabled={submitting || isGenerating}
-              title={isGenerating ? '표지를 만드는 중에는 저장할 수 없어요' : undefined}
+              title={isGenerating ? "표지를 만드는 중에는 저장할 수 없어요" : undefined}
             >
-              {submitting ? '저장 중…' : isGenerating ? '표지 생성 중…' : '저장'}
+              {submitting ? "저장 중…" : isGenerating ? "표지 생성 중…" : "저장"}
             </button>
           </div>
         </form>
