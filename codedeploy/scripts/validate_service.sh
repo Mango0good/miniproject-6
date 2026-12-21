@@ -1,8 +1,4 @@
 #!/bin/bash
-
-echo "Intentional deployment failure for rollback test"
-exit 1
-
 # Spring Boot는 뜨는 데 시간이 걸리므로 최대 2분 동안 5초마다 확인
 for i in $(seq 1 24); do
   if curl -sf http://127.0.0.1:8080/actuator/health >/dev/null; then
