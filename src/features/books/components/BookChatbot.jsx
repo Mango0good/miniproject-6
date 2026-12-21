@@ -1,21 +1,13 @@
 import { Link } from "react-router-dom";
 import "../styles/BookChatbot.css";
 import useBookChat from "../hooks/useBookChat.js";
+import { useAuth } from "../../../shared/contexts/AuthContext.js";
 
 export default function BookChatbot({ books = [] }) {
-  const {
-    isOpen,
-    apiKey,
-    setApiKey,
-    input,
-    loading,
-    messages,
-    setInput,
-    toggleChat,
-    closeChat,
-    handleSubmit,
-  } = useBookChat(books);
-  const isApiKeyEmpty = !apiKey.trim();
+  const { isOpen, input, loading, messages, setInput, toggleChat, closeChat, handleSubmit } =
+    useBookChat(books);
+  const { user } = useAuth();
+  const needsKey = !user?.hasApiKey;
 
   return (
     <div className="book-chatbot">
@@ -36,24 +28,21 @@ export default function BookChatbot({ books = [] }) {
             </button>
           </header>
 
-          <div className="chatbot-api-key">
-            <label htmlFor="chatbot-api-key">OpenAI API 키</label>
-            {/* type="password"면 Chrome이 비밀번호 저장·업데이트를 물어봐서, 텍스트 칸을 CSS로 가림 */}
-            <input
-              id="chatbot-api-key"
-              type="text"
-              className="api-key-input"
-              name="openai-api-key"
-              placeholder="sk-..."
-              autoComplete="off"
-              spellCheck={false}
-              data-1p-ignore
-              data-lpignore="true"
-              value={apiKey}
-              onChange={(event) => setApiKey(event.target.value)}
-              disabled={loading}
-            />
-          </div>
+          {needsKey && (
+            <p className="chatbot-notice">
+              {user ? (
+                <>
+                  OpenAI API 키가 필요해요.
+                  <br />
+                  <Link to="/mypage?tab=apikey" onClick={closeChat}>
+                    마이페이지에서 등록하기
+                  </Link>
+                </>
+              ) : (
+                "로그인 후 API 키를 등록하면 이용할 수 있어요."
+              )}
+            </p>
+          )}
 
           <div className="chatbot-messages">
             {messages.map((message) => (
@@ -106,12 +95,12 @@ export default function BookChatbot({ books = [] }) {
               value={input}
               onChange={(event) => setInput(event.target.value)}
               placeholder={
-                isApiKeyEmpty ? "먼저 API 키를 입력해 주세요." : "원하는 책을 이야기해 주세요."
+                needsKey ? "API 키를 먼저 등록해 주세요." : "원하는 책을 이야기해 주세요."
               }
-              disabled={isApiKeyEmpty || loading}
+              disabled={needsKey || loading}
             />
 
-            <button type="submit" disabled={isApiKeyEmpty || !input.trim() || loading}>
+            <button type="submit" disabled={needsKey || !input.trim() || loading}>
               <i className="bi-send-fill" />
             </button>
           </form>

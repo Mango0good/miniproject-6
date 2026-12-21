@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { useAuth } from "../../../shared/contexts/AuthContext.js";
 import useCoverGenerator from "../hooks/useCoverGenerator.js";
 import "../styles/CoverGenerator.css";
 
@@ -15,16 +17,17 @@ export default function CoverGenerator({
   disabled = false,
   stacked = false,
 }) {
-  const { apiKey, changeApiKey, quality, setQuality, isGenerating, error, generate } =
-    useCoverGenerator({
-      title,
-      author,
-      content,
-      onGenerated,
-      onBusyChange,
-      successMessage,
-    });
+  const { quality, setQuality, isGenerating, error, generate } = useCoverGenerator({
+    title,
+    author,
+    content,
+    onGenerated,
+    onBusyChange,
+    successMessage,
+  });
 
+  const { user } = useAuth();
+  const needsKey = !user?.hasApiKey;
   const locked = disabled || isGenerating;
 
   return (
@@ -35,24 +38,14 @@ export default function CoverGenerator({
       </div>
 
       <div className="cover-gen-fields">
-        <label className="cover-gen-field cover-gen-key">
-          <span>OpenAI API 키</span>
-          {/* type="password"면 Chrome이 비밀번호 저장·업데이트를 물어봐서, 텍스트 칸을 CSS로 가림 */}
-          <input
-            type="text"
-            className="api-key-input"
-            name="openai-api-key"
-            placeholder="sk-..."
-            autoComplete="off"
-            spellCheck={false}
-            data-1p-ignore
-            data-lpignore="true"
-            value={apiKey}
-            onChange={(event) => changeApiKey(event.target.value)}
-            disabled={locked}
-            aria-invalid={error ? true : undefined}
-          />
-        </label>
+        {needsKey && (
+          <p className="cover-gen-hint">
+            OpenAI API 키가 필요해요.
+            <Link to="/mypage?tab=apikey" target="_blank" className="cover-gen-link">
+              마이페이지에서 등록하기
+            </Link>
+          </p>
+        )}
 
         <label className="cover-gen-field">
           <span>화질</span>
@@ -79,7 +72,7 @@ export default function CoverGenerator({
         className="btn btn-primary cover-gen-submit"
         type="button"
         onClick={generate}
-        disabled={locked}
+        disabled={locked || needsKey}
       >
         {isGenerating ? "표지 그리는 중…" : hasCover ? "AI 표지 다시 만들기" : "AI 표지 만들기"}
       </button>
