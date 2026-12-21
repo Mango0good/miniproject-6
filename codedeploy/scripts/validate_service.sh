@@ -1,5 +1,4 @@
 #!/bin/bash
-
 echo "Intentional deployment failure for rollback test"
 exit 1
 
