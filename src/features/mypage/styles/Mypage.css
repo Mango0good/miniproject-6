@@ -37,6 +37,12 @@
   white-space: nowrap;
 }
 
+.mypage-actions {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
 .mypage-logout {
   flex: none;
   padding: 8px 16px;
@@ -51,6 +57,15 @@
 .mypage-logout:hover {
   color: var(--danger);
   border-color: var(--danger);
+}
+
+.mypage-withdraw {
+  color: var(--danger);
+}
+
+.mypage-withdraw:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 .mypage-tabs {
@@ -128,8 +143,12 @@
     font-size: 36px;
   }
 
-  .mypage-logout {
+  .mypage-actions {
     grid-area: logout;
+    justify-self: end;
+  }
+
+  .mypage-logout {
     padding: 8px 12px;
     font-size: 13px;
   }
