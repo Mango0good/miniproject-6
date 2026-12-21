@@ -21,7 +21,7 @@ spring:
     open-in-view: false # DB 연결을 요청 끝까지 붙잡지 않게 (실무 권장)
     hibernate:
       ddl-auto: update # update: 데이터 유지 / create: 실행마다 초기화(교안 기본)
-    show-sql: true
+    show-sql: ${SHOW_SQL:false}
     properties:
       hibernate:
         format_sql: true
