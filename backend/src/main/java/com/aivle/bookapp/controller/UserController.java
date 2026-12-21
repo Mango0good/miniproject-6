@@ -1,6 +1,7 @@
 package com.aivle.bookapp.controller;
 
 import com.aivle.bookapp.domain.User;
+import com.aivle.bookapp.dto.request.ApiKeyRequest;
 import com.aivle.bookapp.dto.response.BookSummaryResponse;
 import com.aivle.bookapp.dto.response.UserResponse;
 import com.aivle.bookapp.exception.UserErrorCode;
@@ -8,12 +9,10 @@ import com.aivle.bookapp.exception.UserException;
 import com.aivle.bookapp.global.session.SessionConst;
 import com.aivle.bookapp.service.BookLikeService;
 import com.aivle.bookapp.service.UserService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.SessionAttribute;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
@@ -45,7 +44,6 @@ public class UserController {
         return ResponseEntity.ok(books);
     }
 
-
     @GetMapping("/liked-books")
     public ResponseEntity<List<BookSummaryResponse>> getMyLikedBooks(
             @SessionAttribute(name = SessionConst.LOGIN_USER_ID, required = false) Long loginUserId
@@ -56,6 +54,23 @@ public class UserController {
                 .map(book -> BookSummaryResponse.from(book, likeCounts))
                 .toList();
         return ResponseEntity.ok(likeBooks);
+    }
+
+    @PutMapping("/api-key")
+    public ResponseEntity<Void> saveApiKey(
+            @SessionAttribute(name = SessionConst.LOGIN_USER_ID, required = false) Long loginUserId,
+            @Valid @RequestBody ApiKeyRequest request) {
+        signInValidate(loginUserId);
+        userService.changeApiKey(loginUserId, request.apiKey());
+        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping("/api-key")
+    public ResponseEntity<Void> deleteApiKey(
+            @SessionAttribute(name = SessionConst.LOGIN_USER_ID, required = false) Long loginUserId) {
+        signInValidate(loginUserId);
+        userService.deleteApiKey(loginUserId);
+        return ResponseEntity.noContent().build();
     }
 
     private void signInValidate(Long loginUserId) {
