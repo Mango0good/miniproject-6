@@ -155,3 +155,44 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# ===== 6차 미니프로젝트 추가 =====
+
+# Claude Code (개인 설정·메모 — 공개 레포에 올리지 않음)
+CLAUDE.md
+.claude/settings.local.json
+
+# Spring Boot / Gradle (backend/.gitignore에도 있지만 루트에서도 한 번 더)
+.gradle/
+backend/build/
+backend/data/
+*.mv.db
+*.trace.db
+HELP.md
+
+# IDE (.vscode/settings.json은 팀 공용이라 유지)
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/*
+!.vscode/settings.json
+
+# OS
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# 비밀 파일 (.env, .env.* 는 위에 이미 있음)
+*.pem
+*.key
+*.p12
+*.jks
+.aws/
+**/application-*.yml
+**/application-*.yaml
+!**/application-test.yml
+!**/application-test.yaml
+!**/application-example.yml
+!**/application-example.yaml
