@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useToast } from "../../../shared/contexts/ToastContext.js";
 import "../styles/Signup.css";
 import useSignup from "../hooks/useSignup.js";
+import { useAuth } from "../../../shared/contexts/AuthContext.js";
 
 const MAX_LENGTH = {
   name: 20,
@@ -12,6 +13,7 @@ const MAX_LENGTH = {
 export default function Signup() {
   const navigate = useNavigate();
   const toast = useToast();
+  const { loginState } = useAuth();
   const { name, email, password, passwordConfirm, error, submitting, handleChange, handleSignup } =
     useSignup();
 
@@ -21,6 +23,8 @@ export default function Signup() {
     const result = await handleSignup();
 
     if (!result) return;
+
+    await loginState();
 
     toast.success(`${name.trim()}님, 가입을 환영해요`);
     navigate("/");
