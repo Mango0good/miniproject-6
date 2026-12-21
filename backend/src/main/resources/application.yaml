@@ -43,3 +43,12 @@ app:
 logging:
   pattern:
     level: "%5p [%X{requestId:-}]" # 모든 로그에 요청 ID 표시 (RequestLoggingFilter)
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health      # health만 공개
+  endpoint:
+    health:
+      show-details: never    # 상세 정보는 숨김
