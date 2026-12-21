@@ -39,6 +39,8 @@ server:
 app:
   cors:
     allowed-origins: ${FRONTEND_ORIGIN:http://localhost:5173} # .env의 FRONTEND_ORIGIN (쉼표로 여러 개)
+  crypto:
+    password: ${API_KEY_SECRET}
 
 logging:
   pattern:

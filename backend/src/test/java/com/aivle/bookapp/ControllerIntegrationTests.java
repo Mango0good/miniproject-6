@@ -26,7 +26,8 @@ import org.springframework.web.context.WebApplicationContext;
         "spring.datasource.url=jdbc:h2:mem:controller-check",
         "spring.jpa.hibernate.ddl-auto=create-drop",
         "spring.jpa.show-sql=false",
-        "spring.h2.console.enabled=false"
+        "spring.h2.console.enabled=false",
+        "app.crypto.password=test-only-password"
 })
 class ControllerIntegrationTests {
 
