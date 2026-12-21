@@ -46,4 +46,17 @@ public class UserService {
         return userRepository.findById(id).orElseThrow(()-> new UserException(UserErrorCode.UNAUTHORIZED));
     }
 
+    // U-04 회원 탈퇴
+    @Transactional
+    public void withdraw(Long userId) {
+        User user = findById(userId);
+
+        List<Book> myBooks = bookRepository.findByUser(user, Sort.unsorted());
+        for (Book book : myBooks) {
+            bookLikeRepository.deleteByBook(book);
+        }
+        bookRepository.deleteAll(myBooks);
+        bookLikeRepository.deleteByUser(user);
+        userRepository.delete(user);
+    }
 }

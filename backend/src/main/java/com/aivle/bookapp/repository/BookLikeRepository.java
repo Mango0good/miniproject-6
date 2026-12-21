@@ -17,6 +17,7 @@ public interface BookLikeRepository extends JpaRepository<BookLike, Long> {
     boolean existsByUserAndBook(User user, Book book);
     long countByBook(Book book);
     void deleteByBook(Book book);
+    void deleteByUser(User user);
 
     @EntityGraph(attributePaths = "book")
     List<BookLike> findByUser(User user, Sort sort);
