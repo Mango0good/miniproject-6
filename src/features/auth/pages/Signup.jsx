@@ -7,13 +7,23 @@ const MAX_LENGTH = {
   name: 20,
   email: 50,
   password: 30,
+  apiKey: 200,
 };
 
 export default function Signup() {
   const navigate = useNavigate();
   const toast = useToast();
-  const { name, email, password, passwordConfirm, error, submitting, handleChange, handleSignup } =
-    useSignup();
+  const {
+    name,
+    email,
+    password,
+    passwordConfirm,
+    apiKey,
+    error,
+    submitting,
+    handleChange,
+    handleSignup,
+  } = useSignup();
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -90,6 +100,19 @@ export default function Signup() {
                 : "비밀번호가 일치하지 않아요."}
             </span>
           )}
+        </label>
+
+        <label>
+          OpenAI API 키 (선택)
+          <input
+            type="password"
+            name="apiKey"
+            value={apiKey}
+            onChange={handleChange}
+            placeholder="나중에 마이페이지에서도 등록할 수 있어요."
+            maxLength={MAX_LENGTH.apiKey}
+            autoComplete="off"
+          />
         </label>
 
         {error && <p className="error">{error}</p>}

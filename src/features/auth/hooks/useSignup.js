@@ -9,12 +9,13 @@ export default function useSignup() {
     email: "",
     password: "",
     passwordConfirm: "",
+    apiKey: "",
   });
 
   const [error, setError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const { name, email, password, passwordConfirm } = form;
+  const { name, email, password, passwordConfirm, apiKey } = form;
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -62,6 +63,7 @@ export default function useSignup() {
         email: email.trim(),
         password,
         passwordConfirm,
+        apiKey: apiKey.trim(),
       });
       return result ?? true;
     } catch (err) {
