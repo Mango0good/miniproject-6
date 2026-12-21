@@ -11,6 +11,7 @@ import com.aivle.bookapp.service.BookLikeService;
 import com.aivle.bookapp.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -54,6 +55,15 @@ public class UserController {
                 .map(book -> BookSummaryResponse.from(book, likeCounts))
                 .toList();
         return ResponseEntity.ok(likeBooks);
+    }
+
+    @GetMapping("/api-key")
+    public ResponseEntity<Map<String, String>> getApiKey(
+            @SessionAttribute(name = SessionConst.LOGIN_USER_ID, required = false) Long loginUserId) {
+        signInValidate(loginUserId);
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.noStore())
+                .body(Map.of("apiKey", userService.getApiKey(loginUserId)));
     }
 
     @PutMapping("/api-key")

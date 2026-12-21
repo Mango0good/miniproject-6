@@ -46,7 +46,15 @@ public class UserService {
         return userRepository.findById(id).orElseThrow(()-> new UserException(UserErrorCode.UNAUTHORIZED));
     }
 
-    // 마이페이지 API 키 저장/삭제
+    // API 키
+    public String getApiKey(Long userId) {
+        String apiKey = findById(userId).getApiKey();
+        if (apiKey == null) {
+            throw new UserException(UserErrorCode.API_KEY_NOT_FOUND);
+        }
+        return apiKey;
+    }
+
     @Transactional
     public void changeApiKey(Long userId, String apiKey) {
         findById(userId).changeApiKey(apiKey);
