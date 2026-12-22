@@ -77,4 +77,5 @@ public class UserService {
     @Transactional
     public void deleteApiKey(Long userId) {
         findById(userId).changeApiKey(null);
+    }
 }

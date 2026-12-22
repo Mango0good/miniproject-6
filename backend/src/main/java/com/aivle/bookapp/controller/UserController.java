@@ -85,6 +85,8 @@ public class UserController {
             @SessionAttribute(name = SessionConst.LOGIN_USER_ID, required = false) Long loginUserId) {
         signInValidate(loginUserId);
         userService.deleteApiKey(loginUserId);
+        return ResponseEntity.noContent().build();
+    }
       
     @DeleteMapping
     public ResponseEntity<Void> withdraw(
