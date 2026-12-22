@@ -114,6 +114,41 @@ class ControllerIntegrationTests {
                 .andExpect(jsonPath("$.code").value("BOOK_NOT_FOUND"));
     }
 
+    @Test
+    void withdrawDeletesUserAndTheirData() throws Exception {
+        mvc.perform(delete("/users/me")).andExpect(status().isUnauthorized());
+
+        MockHttpSession leaver = signUpAndSignIn("leaver@example.test");
+        MockHttpSession stayer = signUpAndSignIn("stayer@example.test");
+
+        MvcResult leaverBook = mvc.perform(withSession(post("/books"), leaver)
+                        .contentType(MediaType.APPLICATION_JSON).content(BOOK))
+                .andExpect(status().isCreated()).andReturn();
+        Number leaverBookId = JsonPath.read(leaverBook.getResponse().getContentAsString(), "$.id");
+        String leaverBookPath = "/books/" + leaverBookId;
+        mvc.perform(withSession(post(leaverBookPath + "/likes"), stayer)).andExpect(status().isCreated());
+
+        MvcResult stayerBook = mvc.perform(withSession(post("/books"), stayer)
+                        .contentType(MediaType.APPLICATION_JSON).content(BOOK))
+                .andExpect(status().isCreated()).andReturn();
+        Number stayerBookId = JsonPath.read(stayerBook.getResponse().getContentAsString(), "$.id");
+        String stayerBookPath = "/books/" + stayerBookId;
+        mvc.perform(withSession(post(stayerBookPath + "/likes"), leaver)).andExpect(status().isCreated());
+
+        mvc.perform(withSession(delete("/users/me"), leaver)).andExpect(status().isNoContent());
+        assertThat(leaver.isInvalid()).isTrue();
+
+        mvc.perform(get(leaverBookPath)).andExpect(status().isNotFound());
+        mvc.perform(get("/users/me/liked-books").session(stayer))
+                .andExpect(status().isOk()).andExpect(jsonPath("$").isEmpty());
+
+        mvc.perform(get(stayerBookPath)).andExpect(status().isOk());
+
+        mvc.perform(post("/auth/signin")
+                        .contentType(MediaType.APPLICATION_JSON).content(SIGNIN.formatted("leaver@example.test")))
+                .andExpect(status().isUnauthorized());
+    }
+
     private MockHttpSession signUpAndSignIn(String email) throws Exception {
         MockHttpSession anonymous = new MockHttpSession();
         mvc.perform(withSession(post("/auth/signup"), anonymous)

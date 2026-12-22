@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useToast } from "../../../shared/contexts/ToastContext.js";
 import "../styles/Signup.css";
 import useSignup from "../hooks/useSignup.js";
+import { useAuth } from "../../../shared/contexts/AuthContext.js";
 
 const MAX_LENGTH = {
   name: 20,
@@ -13,24 +14,17 @@ const MAX_LENGTH = {
 export default function Signup() {
   const navigate = useNavigate();
   const toast = useToast();
-  const {
-    name,
-    email,
-    password,
-    passwordConfirm,
-    apiKey,
-    error,
-    submitting,
-    handleChange,
-    handleSignup,
-  } = useSignup();
+  const { loginState } = useAuth();
+  const { name, email, password, passwordConfirm, error, submitting, handleChange, handleSignup } =
+    useSignup();
 
   async function handleSubmit(event) {
     event.preventDefault();
 
     const result = await handleSignup();
-
     if (!result) return;
+
+    await loginState();
 
     toast.success(`${name.trim()}님, 가입을 환영해요`);
     navigate("/");
@@ -107,7 +101,6 @@ export default function Signup() {
           <input
             type="password"
             name="apiKey"
-            value={apiKey}
             onChange={handleChange}
             placeholder="나중에 마이페이지에서도 등록할 수 있어요."
             maxLength={MAX_LENGTH.apiKey}

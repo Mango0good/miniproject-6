@@ -92,3 +92,14 @@ export async function deleteApiKey() {
     throw new Error("API 키 삭제에 실패했어요.");
   }
 }
+
+export async function withdraw() {
+  const response = await fetch(`${API_BASE}/users/me`, {
+    method: "DELETE",
+    credentials: "include",
+  });
+
+  if (!response.ok) {
+    throw new Error("회원 탈퇴에 실패했어요.");
+  }
+}

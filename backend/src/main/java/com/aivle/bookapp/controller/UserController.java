@@ -10,9 +10,14 @@ import com.aivle.bookapp.global.session.SessionConst;
 import com.aivle.bookapp.service.BookLikeService;
 import com.aivle.bookapp.service.UserService;
 import jakarta.validation.Valid;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.web.authentication.logout.CookieClearingLogoutHandler;
+import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -80,6 +85,20 @@ public class UserController {
             @SessionAttribute(name = SessionConst.LOGIN_USER_ID, required = false) Long loginUserId) {
         signInValidate(loginUserId);
         userService.deleteApiKey(loginUserId);
+      
+    @DeleteMapping
+    public ResponseEntity<Void> withdraw(
+            @SessionAttribute(name = SessionConst.LOGIN_USER_ID, required = false) Long loginUserId,
+            HttpServletRequest request,
+            HttpServletResponse response,
+            Authentication authentication
+    ) {
+        signInValidate(loginUserId);
+        userService.withdraw(loginUserId);
+
+        new SecurityContextLogoutHandler().logout(request, response, authentication);
+        new CookieClearingLogoutHandler("JSESSIONID").logout(request, response, authentication);
+
         return ResponseEntity.noContent().build();
     }
 

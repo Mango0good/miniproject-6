@@ -61,3 +61,5 @@ npm run dev
    - H2 콘솔: http://localhost:8080/h2-console (`H2_CONSOLE_ENABLED=true`일 때)
 
 터미널에서는 `cd backend` 후 `./gradlew bootRun`(Windows: `.\gradlew.bat bootRun`)으로도 실행할 수 있습니다.
+
+테스트
