@@ -59,4 +59,23 @@ public class UserService {
         bookLikeRepository.deleteByUser(user);
         userRepository.delete(user);
     }
+
+    // API 키
+    public String getApiKey(Long userId) {
+        String apiKey = findById(userId).getApiKey();
+        if (apiKey == null) {
+            throw new UserException(UserErrorCode.API_KEY_NOT_FOUND);
+        }
+        return apiKey;
+    }
+
+    @Transactional
+    public void changeApiKey(Long userId, String apiKey) {
+        findById(userId).changeApiKey(apiKey);
+    }
+
+    @Transactional
+    public void deleteApiKey(Long userId) {
+        findById(userId).changeApiKey(null);
+    }
 }

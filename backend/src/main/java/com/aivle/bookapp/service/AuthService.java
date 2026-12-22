@@ -32,6 +32,7 @@ public class AuthService {
         }
 
         User newUser = new User(adjustedEmail, passwordEncoder.encode(password), request.name(), Role.USER);
+        newUser.changeApiKey(request.apiKey());
         return userRepository.save(newUser);
     }
 

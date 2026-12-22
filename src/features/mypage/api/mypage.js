@@ -50,6 +50,49 @@ export async function logout() {
   }
 }
 
+export async function getApiKey() {
+  const response = await fetch(`${API_BASE}/users/me/api-key`, {
+    method: "GET",
+    credentials: "include",
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    const result = await response.json().catch(() => null);
+    throw new Error(result?.message || "API 키를 불러오지 못했어요.");
+  }
+
+  const { apiKey } = await response.json();
+  return apiKey;
+}
+
+export async function saveApiKey(apiKey) {
+  const response = await fetch(`${API_BASE}/users/me/api-key`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+    body: JSON.stringify({ apiKey }),
+  });
+
+  if (!response.ok) {
+    const result = await response.json().catch(() => null);
+    throw new Error(result?.message || "API 키 저장에 실패했어요.");
+  }
+}
+
+export async function deleteApiKey() {
+  const response = await fetch(`${API_BASE}/users/me/api-key`, {
+    method: "DELETE",
+    credentials: "include",
+  });
+
+  if (!response.ok) {
+    throw new Error("API 키 삭제에 실패했어요.");
+  }
+}
+
 export async function withdraw() {
   const response = await fetch(`${API_BASE}/users/me`, {
     method: "DELETE",

@@ -23,4 +23,7 @@ public record SignupRequest(
 
         @NotBlank(message = "이름을 입력해 주세요.")
         @Size(max = 20)
-        String name) {}
+        String name,
+
+        @Size(max = 200, message = "API 키가 너무 길어요.")
+        String apiKey) {}

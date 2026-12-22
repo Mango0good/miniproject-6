@@ -1,5 +1,6 @@
 package com.aivle.bookapp.domain;
 
+import com.aivle.bookapp.global.crypto.ApiKeyConverter;
 import com.aivle.bookapp.global.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
@@ -27,11 +28,27 @@ public class User extends BaseEntity {
     @Column(nullable = false)
     private Role role;
 
+    // openAI API 키 (암호화, 필수 X이므로 nullable)
+    @Convert(converter = ApiKeyConverter.class)
+    @Column(name="api_key", length=512)
+    private String apiKey;
+
     // 회원가입할 때 쓰는 생성자
     public User(String email, String password, String name, Role role) {
         this.email = email;
         this.password = password;
         this.name = name;
         this.role = role;
+
+    }
+
+    // 키 변경
+    public void changeApiKey(String apiKey) {
+        this.apiKey = (apiKey == null || apiKey.isBlank()) ? null : apiKey.trim();
+    }
+
+    // 키 보유 여부
+    public boolean hasApiKey() {
+        return apiKey != null;
     }
 }

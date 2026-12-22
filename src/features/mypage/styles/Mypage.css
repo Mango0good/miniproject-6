@@ -118,6 +118,21 @@
   color: var(--muted);
 }
 
+.apikey {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.apikey-status {
+  margin: 0 0 16px;
+  color: var(--text-subtle);
+}
+
+.apikey-status.is-set {
+  color: var(--accent);
+  font-weight: 700;
+}
+
 @media (max-width: 767px) {
   .mypage {
     padding: 0;

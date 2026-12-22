@@ -6,6 +6,7 @@ import MyBookList from "../components/MyBookList.jsx";
 import LikedBookList from "../components/LikedBookList.jsx";
 import "../../books/styles/BookList.css";
 import "../styles/Mypage.css";
+import ApiKey from "../components/ApiKey.jsx";
 import useWithdraw from "../hooks/useWithdraw.js";
 
 const TABS = [
@@ -19,16 +20,23 @@ const TABS = [
     icon: "bi-bookmark-heart-fill",
     label: "좋아요 목록",
   },
+  {
+    key: "apikey",
+    icon: "bi-key-fill",
+    label: "API 키",
+  },
 ];
 
 export default function Mypage() {
   const navigate = useNavigate();
   const toast = useToast();
-  const [, setSearchParams] = useSearchParams();
-
   const { user, loading, logoutState } = useAuth();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const tabParam = searchParams.get("tab");
+  const initialKey = TABS.some((tab) => tab.key === tabParam) ? tabParam : TABS[0].key;
+  const [activeKey, setActiveKey] = useState(initialKey);
   const { withdrawing, handleWithdraw } = useWithdraw();
-  const [activeKey, setActiveKey] = useState(TABS[0].key);
 
   async function handleLogout() {
     try {
@@ -91,6 +99,7 @@ export default function Mypage() {
       <div className="mypage-panel" role="tabpanel">
         {activeKey === "books" && <MyBookList />}
         {activeKey === "likes" && <LikedBookList />}
+        {activeKey === "apikey" && <ApiKey />}
       </div>
     </section>
   );

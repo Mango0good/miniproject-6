@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { requestBookChat } from "../api/bookChat.js";
+import { getApiKey } from "../../mypage/api/mypage.js";
 
 let nextMessageId = 0;
 const createMessage = (message) => ({ id: nextMessageId++, ...message });
@@ -12,7 +13,6 @@ const INITIAL_MESSAGE = createMessage({
 
 export default function useBookChat(books = []) {
   const [isOpen, setIsOpen] = useState(false);
-  const [apiKey, setApiKey] = useState("");
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState([INITIAL_MESSAGE]);
@@ -55,6 +55,8 @@ export default function useBookChat(books = []) {
         content,
       }));
 
+      const apiKey = await getApiKey();
+
       const result = await requestBookChat({
         books: catalog,
         apiKey,
@@ -90,8 +92,6 @@ export default function useBookChat(books = []) {
   return {
     isOpen,
     setIsOpen,
-    apiKey,
-    setApiKey,
     input,
     setInput,
     loading,
