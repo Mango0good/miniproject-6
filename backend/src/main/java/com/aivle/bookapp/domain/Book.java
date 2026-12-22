@@ -30,7 +30,7 @@ public class Book extends BaseEntity {
     @NotBlank(message = "내용은 필수입니다.")
     private String content;
 
-    @Column(name = "cover_image_url", columnDefinition = "TEXT")
+    @Column(name = "cover_image_url", columnDefinition = "LONGTEXT") // base64 이미지(최대 2MB) 저장용 — MySQL TEXT는 64KB 한계
     private String coverImageUrl;
 
     @JsonIgnore
