@@ -39,7 +39,7 @@ export default function Header() {
     <header className="header">
       <div className="container header-inner">
         <Link to="/" className="logo">
-          <img src="/logo.png" alt="logo" className="logo-img" />
+          <img src="/logo.webp" alt="logo" className="logo-img" />
           <span>작가의 산책</span>
         </Link>
 
