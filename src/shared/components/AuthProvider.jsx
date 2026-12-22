@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AuthContext } from "../contexts/AuthContext.js";
-import { getUser, logout } from "../../features/mypage/api/mypage.js";
+import { getUser, logout, withdraw } from "../../features/mypage/api/mypage.js";
 
 export default function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -57,6 +57,12 @@ export default function AuthProvider({ children }) {
     return true;
   }, []);
 
+  const withdrawState = useCallback(async () => {
+    await withdraw();
+    setUser(null);
+    return true;
+  }, []);
+
   const value = useMemo(
     () => ({
       user,
@@ -64,9 +70,10 @@ export default function AuthProvider({ children }) {
       loading,
       loginState,
       logoutState,
+      withdrawState,
       fetchUser,
     }),
-    [user, loading, loginState, logoutState, fetchUser]
+    [user, loading, loginState, logoutState, withdrawState, fetchUser]
   );
 
   return <AuthContext value={value}>{children}</AuthContext>;

@@ -8,12 +8,14 @@ import com.aivle.bookapp.exception.UserException;
 import com.aivle.bookapp.global.session.SessionConst;
 import com.aivle.bookapp.service.BookLikeService;
 import com.aivle.bookapp.service.UserService;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.SessionAttribute;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.web.authentication.logout.CookieClearingLogoutHandler;
+import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
@@ -56,6 +58,22 @@ public class UserController {
                 .map(book -> BookSummaryResponse.from(book, likeCounts))
                 .toList();
         return ResponseEntity.ok(likeBooks);
+    }
+
+    @DeleteMapping
+    public ResponseEntity<Void> withdraw(
+            @SessionAttribute(name = SessionConst.LOGIN_USER_ID, required = false) Long loginUserId,
+            HttpServletRequest request,
+            HttpServletResponse response,
+            Authentication authentication
+    ) {
+        signInValidate(loginUserId);
+        userService.withdraw(loginUserId);
+
+        new SecurityContextLogoutHandler().logout(request, response, authentication);
+        new CookieClearingLogoutHandler("JSESSIONID").logout(request, response, authentication);
+
+        return ResponseEntity.noContent().build();
     }
 
     private void signInValidate(Long loginUserId) {

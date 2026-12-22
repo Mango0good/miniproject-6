@@ -6,6 +6,7 @@ import MyBookList from "../components/MyBookList.jsx";
 import LikedBookList from "../components/LikedBookList.jsx";
 import "../../books/styles/BookList.css";
 import "../styles/Mypage.css";
+import useWithdraw from "../hooks/useWithdraw.js";
 
 const TABS = [
   {
@@ -26,6 +27,7 @@ export default function Mypage() {
   const [, setSearchParams] = useSearchParams();
 
   const { user, loading, logoutState } = useAuth();
+  const { withdrawing, handleWithdraw } = useWithdraw();
   const [activeKey, setActiveKey] = useState(TABS[0].key);
 
   async function handleLogout() {
@@ -55,9 +57,19 @@ export default function Mypage() {
           <h2 className="mypage-name">{user?.name || "이름"}</h2>
           <p className="mypage-email">{user?.email || "이메일"}</p>
         </div>
-        <button type="button" className="mypage-logout" onClick={handleLogout}>
-          로그아웃
-        </button>
+        <div className="mypage-actions">
+          <button type="button" className="mypage-logout" onClick={handleLogout}>
+            로그아웃
+          </button>
+          <button
+            type="button"
+            className="mypage-logout mypage-withdraw"
+            onClick={handleWithdraw}
+            disabled={withdrawing}
+          >
+            {withdrawing ? "처리 중…" : "회원 탈퇴"}
+          </button>
+        </div>
       </div>
 
       <div className="mypage-tabs" role="tablist">
