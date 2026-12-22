@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { signup } from "../../api/authApi";
+import { login, signup } from "../../api/authApi";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -57,13 +57,16 @@ export default function useSignup() {
     setError(null);
 
     try {
-      const result = await signup({
+      await signup({
         name: name.trim(),
         email: email.trim(),
         password,
         passwordConfirm,
       });
-      return result ?? true;
+
+      // 가입 후 자동 로그인
+      const user = await login({ email: email.trim(), password });
+      return user;
     } catch (err) {
       setError(err.message);
       return false;
