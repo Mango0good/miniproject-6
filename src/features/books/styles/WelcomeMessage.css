@@ -1,0 +1,28 @@
+/* 제목(WRITER'S WALK / 도서 목록) 블록 안에서 부제처럼 이어지는 문구 */
+.welcome-message {
+  margin-top: 6px;
+}
+
+.welcome-message-greeting {
+  color: var(--text-label);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.welcome-message-greeting strong {
+  font-weight: 800;
+}
+
+.welcome-message-quote {
+  margin: 2px 0 0;
+  color: var(--text-subtle);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.welcome-message-quote cite {
+  margin-left: 6px;
+  font-size: 12px;
+  font-style: normal;
+  opacity: 0.8;
+}

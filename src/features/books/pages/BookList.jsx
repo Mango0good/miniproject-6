@@ -5,6 +5,7 @@ import useBookOpenEffect from "../hooks/useBookOpenEffect.js";
 import useBooks from "../hooks/useBooks.js";
 import useBookSearch from "../hooks/useBookSearch.js";
 import BookChatbot from "../components/BookChatbot.jsx";
+import WelcomeMessage from "../components/WelcomeMessage.jsx";
 
 export default function BookList() {
   const [effectOn, setEffectOn] = useBookOpenEffect();
@@ -27,14 +28,18 @@ export default function BookList() {
         <div className="page-title-text">
           <span className="page-title-eyebrow">WRITER'S WALK</span>
           <h2>도서 목록</h2>
-          {!loading && !error && books.length > 0 && (
-            <p className="page-title-count">
-              {isFiltered
-                ? `검색 결과 ${filteredBooks.length}권 · 전체 ${books.length}권`
-                : `지금 ${books.length}권이 진열되어 있어요`}
-            </p>
-          )}
+          <WelcomeMessage />
         </div>
+      </div>
+
+      <div className="book-list-meta">
+        {!loading && !error && books.length > 0 && (
+          <p className="page-title-count">
+            {isFiltered
+              ? `검색 결과 ${filteredBooks.length}권 · 전체 ${books.length}권`
+              : `지금 ${books.length}권이 진열되어 있어요`}
+          </p>
+        )}
         <button
           type="button"
           className="effect-toggle"

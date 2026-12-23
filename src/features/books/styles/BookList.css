@@ -27,6 +27,19 @@
   font-size: 14px;
 }
 
+/* 권수 + 펼침 효과 스위치: 검색 폼 바로 위 */
+.book-list-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.book-list-meta .effect-toggle {
+  margin-left: auto;
+}
+
 /* ───── 서점 진열대 (벽면) ───── */
 .book-grid {
   width: 100%;
@@ -188,7 +201,7 @@
   display: flex;
   align-items: flex-end;
   gap: 12px;
-  margin-top: 24px;
+  margin-top: 8px;
 }
 
 .book-list-search,
