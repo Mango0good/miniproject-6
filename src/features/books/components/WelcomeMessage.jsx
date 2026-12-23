@@ -42,7 +42,10 @@ const QUOTES = [
   { text: "한 시간의 독서로 누그러지지 않는 슬픔은 없다.", author: "몽테스키외" },
   { text: "책은 우리 안의 얼어붙은 바다를 깨뜨리는 도끼여야 한다.", author: "프란츠 카프카" },
   { text: "독서는 완성된 사람을 만든다.", author: "프랜시스 베이컨" },
-  { text: "나는 천국이 도서관의 모습일 것이라고 늘 상상해 왔다.", author: "호르헤 루이스 보르헤스" },
+  {
+    text: "나는 천국이 도서관의 모습일 것이라고 늘 상상해 왔다.",
+    author: "호르헤 루이스 보르헤스",
+  },
 ];
 
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
