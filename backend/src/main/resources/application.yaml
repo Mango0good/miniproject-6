@@ -50,7 +50,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: health      # health만 공개
+        include: health # health만 공개
   endpoint:
     health:
-      show-details: never    # 상세 정보는 숨김
+      show-details: never # 상세 정보는 숨김
